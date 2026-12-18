@@ -23,9 +23,9 @@ static int	ft_read_line(int fd, char *buff, char **remain)
 		res = read(fd, buff, BUFFER_SIZE);
 		if (res == -1)
 			return (-1);
+		buff[res] = '\0';
 		if (res == 0)
 			return (0);
-		buff[res] = '\0';
 		tmp = *remain;
 		*remain = ft_strjoin(*remain, buff, res);
 		free(tmp);
@@ -44,7 +44,7 @@ static char	*ft_get_line(int fd, char *buff, char **remain)
 	nline = ft_strchr(*remain, '\n');
 	if (!nline)
 	{
-		if (ft_read_line(fd, buff, remain) == -1 || !*remain)
+		if (ft_read_line(fd, buff, remain) == -1)
 			return (ft_free(remain));
 		nline = ft_strchr(*remain, '\n');
 		if (!nline)
