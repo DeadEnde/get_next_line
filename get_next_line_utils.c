@@ -69,12 +69,7 @@ char	*ft_strjoin(char const *s1, char const *s2, size_t blen)
 	if (str == NULL)
 		return (NULL);
 	dlen = ft_strcpy(str, s1, len);
-	ft_strcpy(str + dlen, s2, len);
-	if (*str == '\0')
-	{
-		free(str);
-		str = NULL;
-	}
+	ft_strcpy(str + dlen, s2, len - dlen);
 	return (str);
 }
 
